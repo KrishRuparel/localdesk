@@ -76,6 +76,8 @@ async function callOllama(route, { data, signal } = {}) {
   return response;
 }
 
+app.get("/api/health", (_req, res) => res.json({ app: "localdesk" }));
+
 app.get("/api/models", async (_req, res) => {
   const response = await callOllama("tags", {
     signal: AbortSignal.timeout(5000),
@@ -220,14 +222,12 @@ app.use((error, _req, res, _next) => {
   if (res.headersSent) return res.end();
   const status = error.status >= 400 && error.status < 600 ? error.status : 500;
   if (status === 500) console.error(error);
-  res
-    .status(status)
-    .json({
-      error:
-        status === 500
-          ? "LocalDesk could not finish this request."
-          : error.message,
-    });
+  res.status(status).json({
+    error:
+      status === 500
+        ? "LocalDesk could not finish this request."
+        : error.message,
+  });
 });
 
 app.listen(port, "127.0.0.1", () =>

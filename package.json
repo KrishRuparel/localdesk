@@ -1,11 +1,11 @@
 {
   "name": "localdesk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A local Ollama chat and document workspace by Krish Ruparel",
   "author": "Krish Ruparel (KrishRuparel)",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": "github:KrishRuparel/localdesk",
   "engines": {
     "node": ">=22"

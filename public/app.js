@@ -8,7 +8,8 @@ const model = $("model");
 const storageKey = "localdesk-history-v1";
 const modelKey = "localdesk-model";
 const catalog = [
-  ["llama3.2:3b", "Meta Llama 3.2", "Compact general chat"],
+  ["smollm2:135m", "SmolLM2", "Lightweight starter · about 270 MB"],
+  ["llama3.2:3b", "Meta Llama 3.2", "General chat · about 2 GB"],
   ["qwen2.5-coder:3b", "Qwen 2.5 Coder", "Writing and explaining code"],
   ["gemma3:4b", "Gemma 3", "General writing and documents"],
 ];
@@ -622,4 +623,6 @@ document.querySelectorAll("[data-prompt]").forEach((button) => {
 });
 
 renderHistory();
-void refreshModels();
+void refreshModels().then((connected) => {
+  if (!connected || !installed.length) navigate("models");
+});

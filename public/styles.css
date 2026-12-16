@@ -200,6 +200,15 @@ a:focus-visible {
   color: var(--muted);
   font-size: 0.8rem;
   margin-left: 6px;
+  display: grid;
+  gap: 8px;
+}
+.ownership a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.ownership small {
+  font-size: inherit;
 }
 main {
   height: 100dvh;
