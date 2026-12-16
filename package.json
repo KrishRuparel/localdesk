@@ -1,0 +1,25 @@
+{
+  "name": "localdesk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local Ollama chat and document workspace by Krish Ruparel",
+  "author": "Krish Ruparel (KrishRuparel)",
+  "license": "UNLICENSED",
+  "repository": "github:KrishRuparel/localdesk",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans": "^5.3.1",
+    "docx": "^9.17.0",
+    "dompurify": "^3.5.1",
+    "express": "^5.3.0",
+    "marked": "^18.4.2",
+    "pdfkit": "^0.21.0"
+  }
+}
